@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my-react-app</title>
+<style>
+  body {
+    overflow: hidden;
+  }
+
+  .name-marquee {
+    position: fixed;
+    top: 24px;
+    left: 0;
+    z-index: 10;
+    display: block;
+    width: max-content;
+    margin: 0;
+    white-space: nowrap;
+    font-size: 56px;
+    font-family: Arial, "Segoe UI", sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    word-spacing: 12px;
+    background: linear-gradient(90deg, #ff0000, #ffea00, #00ff85, #00c3ff, #7a00ff, #ff008c);
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
+    animation: move-text 8s linear infinite, rainbow 2s linear infinite;
+  }
+
+  @keyframes move-text {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(calc(100vw - 100%));
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes rainbow {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 300% 50%;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .name-marquee {
+      top: 16px;
+      font-size: 36px;
+      letter-spacing: 1px;
+      word-spacing: 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .name-marquee {
+      left: 50%;
+      transform: translateX(-50%);
+      animation: rainbow 2s linear infinite;
+    }
+  }
+</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <h1 class="name-marquee">Trần Vĩ Khang</h1>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
